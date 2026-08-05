@@ -6,7 +6,7 @@
 
 **Trình biên tập video được xây dựng cho AI.**
 
-<a href="https://github.com/palmier-io/palmier-pro/releases/latest/download/PalmierPro.dmg">
+<a href="https://github.com/Aiomx/palmier-ultra/releases/latest/download/PalmierPro.dmg">
   <img src="../../assets/macos-badge.png" alt="Tải Palmier Pro cho macOS" width="180" />
 </a>
 
@@ -110,13 +110,6 @@ Xem thêm tại [FAQ.md](../../FAQ.md).
 ## Phát triển
 
 Xem [CONTRIBUTING.md](../../CONTRIBUTING.md).
-
-## Cộng đồng và hỗ trợ
-
-- **Discord:** Tham gia cộng đồng trên **[Discord](https://discord.com/invite/SMVW6pKYmg)**.
-- **Twitter / X:** Theo dõi **[@Palmier_io](https://x.com/Palmier_io)** để nhận cập nhật và thông báo.
-- **Instagram:** Theo dõi [@palmier.io](https://www.instagram.com/palmier.io).
-- **Phản hồi và hỗ trợ:** Tạo [GitHub Issue](https://github.com/palmier-io/palmier-pro/issues) hoặc gửi email tới founders@palmier.io.
 
 ## Giấy phép
 

@@ -6,7 +6,7 @@
 
 **Yapay zeka için tasarlanmış video editörü.**
 
-<a href="https://github.com/palmier-io/palmier-pro/releases/latest/download/PalmierPro.dmg">
+<a href="https://github.com/Aiomx/palmier-ultra/releases/latest/download/PalmierPro.dmg">
   <img src="../../assets/macos-badge.png" alt="Palmier Pro'yu macOS için indir" width="180" />
 </a>
 
@@ -112,13 +112,6 @@ Daha fazlası için [FAQ.md](../../FAQ.md) dosyasına bakın.
 ## Geliştirme
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) dosyasına bakın.
-
-## Topluluk & Destek
-
-- **Discord:** Topluluğa **[Discord](https://discord.com/invite/SMVW6pKYmg)** üzerinden katılın.
-- **Twitter / X:** Güncellemeler ve duyurular için **[@Palmier_io](https://x.com/Palmier_io)** hesabını takip edin.
-- **Instagram:** [@palmier.io](https://www.instagram.com/palmier.io) adresinden takip edin.
-- **Geri Bildirim & Destek:** Bir [GitHub Sorunu (Issue)](https://github.com/palmier-io/palmier-pro/issues) oluşturun veya founders@palmier.io adresine e-posta gönderin.
 
 ## Lisans
 

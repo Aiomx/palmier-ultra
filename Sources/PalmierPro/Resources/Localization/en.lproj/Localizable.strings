@@ -67,6 +67,9 @@
 "Activity unavailable" = "Activity unavailable";
 "Add Range to Chat" = "Add Range to Chat";
 "Add Text" = "Add Text";
+"Add a DeepSeek API key to use this model." = "Add a DeepSeek API key to use this model.";
+"Add a GLM API key to use this model." = "Add a GLM API key to use this model.";
+"Add a Kimi API key to use this model." = "Add a Kimi API key to use this model.";
 "Add an Anthropic API key or credits to use this model." = "Add an Anthropic API key or credits to use this model.";
 "Add an OpenAI API key or credits to use this model." = "Add an OpenAI API key or credits to use this model.";
 "Add an email above to enable a reply" = "Add an email above to enable a reply";
@@ -119,6 +122,7 @@
 "Available" = "Available";
 "Back" = "Back";
 "Background" = "Background";
+"Base URL" = "Base URL";
 "Basic Correction" = "Basic Correction";
 "Beat detection failed. Check that the media file is reachable, then retry." = "Beat detection failed. Check that the media file is reachable, then retry.";
 "Blacks" = "Blacks";
@@ -254,6 +258,7 @@
 "Darken" = "Darken";
 "Date Added" = "Date Added";
 "Decompose Nested Timeline" = "Decompose Nested Timeline";
+"DeepSeek API Key" = "DeepSeek API Key";
 "Default" = "Default";
 "Default workspace layout" = "Default workspace layout";
 "Dehaze" = "Dehaze";
@@ -336,6 +341,7 @@
 "Enhance" = "Enhance";
 "Enhance resolution or frame rate with AI" = "Enhance resolution or frame rate with AI";
 "Enter Full Screen" = "Enter Full Screen";
+"Enter a valid HTTP or HTTPS base URL." = "Enter a valid HTTP or HTTPS base URL.";
 "Estimated cost. Actual billing may differ slightly." = "Estimated cost. Actual billing may differ slightly.";
 "Exclusion" = "Exclusion";
 "Expand" = "Expand";
@@ -385,6 +391,7 @@
 "Full Frame" = "Full Frame";
 "Full Screen" = "Full Screen";
 "Full changelog" = "Full changelog";
+"GLM API Key" = "GLM API Key";
 "Gain" = "Gain";
 "Gamma" = "Gamma";
 "General" = "General";
@@ -410,6 +417,9 @@
 "Generation in progress" = "Generation in progress";
 "Generation panel" = "Generation panel";
 "Get Anthropic API key" = "Get Anthropic API key";
+"Get DeepSeek API key" = "Get DeepSeek API key";
+"Get GLM API key" = "Get GLM API key";
+"Get Kimi API key" = "Get Kimi API key";
 "Get OpenAI API key" = "Get OpenAI API key";
 "Get a notification when a generation finishes." = "Get a notification when a generation finishes.";
 "Getting the search model ready." = "Getting the search model ready.";
@@ -474,6 +484,7 @@
 "Keeps this much audio before and after detected speech." = "Keeps this much audio before and after detected speech.";
 "Keyboard Shortcuts" = "Keyboard Shortcuts";
 "Keyframes" = "Keyframes";
+"Kimi API Key" = "Kimi API Key";
 "LUTs" = "LUTs";
 "Labels" = "Labels";
 "Language" = "Language";
@@ -728,6 +739,7 @@
 "Report a Problem" = "Report a Problem";
 "Requires a paid plan" = "Requires a paid plan";
 "Rerun" = "Rerun";
+"Reset" = "Reset";
 "Reset All" = "Reset All";
 "Reset Clipping Indicators" = "Reset Clipping Indicators";
 "Reset: %@" = "Reset: %@";
@@ -863,6 +875,9 @@
 "Stopped" = "Stopped";
 "Storage" = "Storage";
 "Streaming through your Anthropic API key (BYOK)" = "Streaming through your Anthropic API key (BYOK)";
+"Streaming through your DeepSeek API key (BYOK)" = "Streaming through your DeepSeek API key (BYOK)";
+"Streaming through your GLM API key (BYOK)" = "Streaming through your GLM API key (BYOK)";
+"Streaming through your Kimi API key (BYOK)" = "Streaming through your Kimi API key (BYOK)";
 "Streaming through your OpenAI API key (BYOK)" = "Streaming through your OpenAI API key (BYOK)";
 "Strikethrough" = "Strikethrough";
 "Student" = "Student";
@@ -1038,8 +1053,14 @@
 "group moved right to fit" = "group moved right to fit";
 "lowercase" = "lowercase";
 "or add your own Anthropic key" = "or add your own Anthropic key";
+"or add your own DeepSeek key" = "or add your own DeepSeek key";
+"or add your own GLM key" = "or add your own GLM key";
+"or add your own Kimi key" = "or add your own Kimi key";
 "or add your own OpenAI key" = "or add your own OpenAI key";
 "result" = "result";
 "using Anthropic API key" = "using Anthropic API key";
+"using DeepSeek API key" = "using DeepSeek API key";
+"using GLM API key" = "using GLM API key";
+"using Kimi API key" = "using Kimi API key";
 "using OpenAI API key" = "using OpenAI API key";
 "you@example.com — so we can reply" = "you@example.com — so we can reply";

@@ -6,7 +6,7 @@
 
 **AI를 위한 비디오 편집기.**
 
-<a href="https://github.com/palmier-io/palmier-pro/releases/latest/download/PalmierPro.dmg">
+<a href="https://github.com/Aiomx/palmier-ultra/releases/latest/download/PalmierPro.dmg">
   <img src="../../assets/macos-badge.png" alt="macOS용 Palmier Pro 다운로드" width="180" />
 </a>
 
@@ -110,13 +110,6 @@ Apple Silicon 기반 macOS 26 (Tahoe)만 지원합니다.
 ## 개발
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md)를 참조하세요.
-
-## 커뮤니티 및 지원
-
-- **Discord:** **[Discord](https://discord.com/invite/SMVW6pKYmg)**에서 커뮤니티에 참여하세요.
-- **Twitter / X:** 업데이트와 공지는 **[@Palmier_io](https://x.com/Palmier_io)**를 팔로우하세요.
-- **Instagram:** [@palmier.io](https://www.instagram.com/palmier.io)를 팔로우하세요.
-- **피드백 및 지원:** [GitHub Issue](https://github.com/palmier-io/palmier-pro/issues)를 만들거나 founders@palmier.io로 이메일을 보내세요.
 
 ## 라이선스
 

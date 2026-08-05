@@ -6,7 +6,7 @@
 
 **محرر فيديو مصمم لعصر الذكاء الاصطناعي.**
 
-<a href="https://github.com/palmier-io/palmier-pro/releases/latest/download/PalmierPro.dmg">
+<a href="https://github.com/Aiomx/palmier-ultra/releases/latest/download/PalmierPro.dmg">
   <img src="../../assets/macos-badge.png" alt="تنزيل Palmier Pro لنظام macOS" width="180" />
 </a>
 
@@ -111,13 +111,6 @@ codex mcp add palmier-pro --url http://127.0.0.1:19789/mcp
 ## Development
 
 راجع [CONTRIBUTING.md](../../CONTRIBUTING.md).
-
-## Community والدعم
-
-- **Discord:** انضم إلى المجتمع على **[Discord](https://discord.com/invite/SMVW6pKYmg)**.
-- **Twitter / X:** تابع **[@Palmier_io](https://x.com/Palmier_io)** للحصول على التحديثات والإعلانات.
-- **Instagram:** تابع [@palmier.io](https://www.instagram.com/palmier.io).
-- **Feedback والدعم:** افتح [GitHub Issue](https://github.com/palmier-io/palmier-pro/issues) أو راسلنا على founders@palmier.io.
 
 ## License
 

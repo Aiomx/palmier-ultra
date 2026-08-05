@@ -2,16 +2,23 @@ import Foundation
 
 extension Notification.Name {
     static let agentAPIKeyChanged = Notification.Name("agentAPIKeyChanged")
+    static let agentConfigurationChanged = Notification.Name("agentConfigurationChanged")
 }
 
 enum AgentProvider: String, CaseIterable, Sendable {
     case anthropic
     case openAI
+    case deepSeek
+    case kimi
+    case glm
 
     var displayName: String {
         switch self {
         case .anthropic: "Anthropic"
         case .openAI: "OpenAI"
+        case .deepSeek: "DeepSeek"
+        case .kimi: "Kimi"
+        case .glm: "GLM"
         }
     }
 
@@ -19,7 +26,90 @@ enum AgentProvider: String, CaseIterable, Sendable {
         switch self {
         case .anthropic: ("anthropic-api-key", "ANTHROPIC_API_KEY")
         case .openAI: ("openai-api-key", "OPENAI_API_KEY")
+        case .deepSeek: ("deepseek-api-key", "DEEPSEEK_API_KEY")
+        case .kimi: ("kimi-api-key", "KIMI_API_KEY")
+        case .glm: ("glm-api-key", "GLM_API_KEY")
         }
+    }
+
+    enum APIStyle: Sendable {
+        case anthropicMessages
+        case openAIResponses
+        case openAIChatCompletions
+    }
+
+    var apiStyle: APIStyle {
+        switch self {
+        case .anthropic: .anthropicMessages
+        case .openAI: .openAIResponses
+        case .deepSeek, .kimi, .glm: .openAIChatCompletions
+        }
+    }
+
+    var defaultBaseURL: String {
+        switch self {
+        case .anthropic: "https://api.anthropic.com/v1"
+        case .openAI: "https://api.openai.com/v1"
+        case .deepSeek: "https://api.deepseek.com"
+        case .kimi: "https://api.moonshot.cn/v1"
+        case .glm: "https://open.bigmodel.cn/api/paas/v4"
+        }
+    }
+
+    var supportsHostedFallback: Bool {
+        switch self {
+        case .anthropic, .openAI: true
+        case .deepSeek, .kimi, .glm: false
+        }
+    }
+
+    private var baseURLDefaultsKey: String { "agentBaseURL.\(rawValue)" }
+
+    static func loadBaseURL(for provider: AgentProvider, defaults: UserDefaults = .standard) -> String {
+        let stored = defaults.string(forKey: provider.baseURLDefaultsKey) ?? ""
+        return normalizeBaseURL(stored) ?? provider.defaultBaseURL
+    }
+
+    @discardableResult
+    static func setBaseURL(
+        _ value: String?, for provider: AgentProvider, defaults: UserDefaults = .standard
+    ) -> Bool {
+        let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if trimmed.isEmpty {
+            defaults.removeObject(forKey: provider.baseURLDefaultsKey)
+        } else {
+            guard let normalized = normalizeBaseURL(trimmed) else { return false }
+            defaults.set(normalized, forKey: provider.baseURLDefaultsKey)
+        }
+        NotificationCenter.default.post(name: .agentConfigurationChanged, object: provider.rawValue)
+        return true
+    }
+
+    static func normalizeBaseURL(_ value: String) -> String? {
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              let url = URL(string: trimmed),
+              let scheme = url.scheme?.lowercased(),
+              scheme == "https" || scheme == "http",
+              url.host != nil,
+              url.query == nil,
+              url.fragment == nil
+        else { return nil }
+        return trimmed.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+    }
+
+    func endpoint(baseURL: String) throws -> URL {
+        guard let normalized = Self.normalizeBaseURL(baseURL) else {
+            throw AgentClientTransportError.invalidBaseURL(self, baseURL)
+        }
+        let suffix: String
+        switch apiStyle {
+        case .anthropicMessages: suffix = "/messages"
+        case .openAIResponses: suffix = "/responses"
+        case .openAIChatCompletions: suffix = "/chat/completions"
+        }
+        if normalized.hasSuffix(suffix) { return URL(string: normalized)! }
+        return URL(string: normalized + suffix)!
     }
 
     fileprivate var storedAPIKey: String {
@@ -44,6 +134,7 @@ enum AgentProvider: String, CaseIterable, Sendable {
             KeychainStore.delete(account: credentialStorage.account)
         }
         NotificationCenter.default.post(name: .agentAPIKeyChanged, object: rawValue)
+        NotificationCenter.default.post(name: .agentConfigurationChanged, object: rawValue)
     }
 }
 
@@ -76,6 +167,10 @@ enum AgentModel: String, CaseIterable, Codable, Sendable {
     case luna = "gpt-5.6-luna"
     case terra = "gpt-5.6-terra"
     case sol = "gpt-5.6-sol"
+    case deepSeekV4Flash = "deepseek-v4-flash"
+    case deepSeekV4Pro = "deepseek-v4-pro"
+    case kimiK26 = "kimi-k2.6"
+    case glm5 = "glm-5"
 
     static let defaultModel: AgentModel = .terra
 
@@ -87,6 +182,10 @@ enum AgentModel: String, CaseIterable, Codable, Sendable {
         case .luna: "GPT-5.6 Luna"
         case .terra: "GPT-5.6 Terra"
         case .sol: "GPT-5.6 Sol"
+        case .deepSeekV4Flash: "DeepSeek V4 Flash"
+        case .deepSeekV4Pro: "DeepSeek V4 Pro"
+        case .kimiK26: "Kimi K2.6"
+        case .glm5: "GLM-5"
         }
     }
 
@@ -94,6 +193,9 @@ enum AgentModel: String, CaseIterable, Codable, Sendable {
         switch self {
         case .sonnet5, .opus5, .fable5: .anthropic
         case .luna, .terra, .sol: .openAI
+        case .deepSeekV4Flash, .deepSeekV4Pro: .deepSeek
+        case .kimiK26: .kimi
+        case .glm5: .glm
         }
     }
 
@@ -111,7 +213,7 @@ enum AgentModel: String, CaseIterable, Codable, Sendable {
         switch provider {
         case .anthropic:
             [.low, .medium, .high, .xHigh, .max]
-        case .openAI:
+        case .openAI, .deepSeek, .kimi, .glm:
             AgentReasoningEffort.allCases
         }
     }
@@ -155,6 +257,7 @@ enum AgentRouting {
         hasPaidPlan: Bool
     ) -> AgentRoute {
         if !credentials[model.provider].isEmpty { return .direct }
+        if !model.provider.supportsHostedFallback { return .unavailable }
         if model.requiresPaidHostedPlan && !hasPaidPlan { return .unavailable }
         return hasHostedCredits ? .hosted : .unavailable
     }
@@ -240,6 +343,7 @@ enum AgentStreamEvent: Equatable, Sendable {
 
 enum AgentClientTransportError: LocalizedError {
     case missingAPIKey(AgentProvider)
+    case invalidBaseURL(AgentProvider, String)
     case httpError(provider: AgentProvider, status: Int, body: String)
     case streamError(provider: AgentProvider, message: String)
 
@@ -247,6 +351,8 @@ enum AgentClientTransportError: LocalizedError {
         switch self {
         case .missingAPIKey(let provider):
             "No \(provider.displayName) API key is set."
+        case .invalidBaseURL(let provider, let baseURL):
+            "Invalid \(provider.displayName) base URL: \(baseURL)"
         case .httpError(let provider, let status, let body):
             "\(provider.displayName) API error (\(status)): \(body.prefix(500))"
         case .streamError(let provider, let message):
@@ -324,6 +430,15 @@ extension AgentRunSettings {
                 tools: tools,
                 messages: messages
             )
+        case .deepSeek, .kimi, .glm:
+            OpenAIChatRequestBody.build(
+                provider: model.provider,
+                model: model,
+                reasoningEffort: reasoningEffort,
+                system: system,
+                tools: tools,
+                messages: messages
+            )
         }
     }
 }
@@ -338,6 +453,10 @@ extension AgentProvider {
             try await AnthropicSSE.parse(bytes: bytes, continuation: continuation)
         case .openAI:
             try await OpenAISSE.parse(bytes: bytes, continuation: continuation)
+        case .deepSeek, .kimi, .glm:
+            try await OpenAIChatSSE.parse(
+                provider: self, bytes: bytes, continuation: continuation
+            )
         }
     }
 }

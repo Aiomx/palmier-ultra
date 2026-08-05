@@ -4,7 +4,7 @@
 
 **The video editor built for AI.**
 
-<a href="https://github.com/palmier-io/palmier-pro/releases/latest/download/PalmierPro.dmg">
+<a href="https://github.com/Aiomx/palmier-ultra/releases/latest/download/PalmierPro.dmg">
   <img src="./assets/macos-badge.png" alt="Download Palmier Pro for macOS" width="180" />
 </a>
 
@@ -40,7 +40,11 @@
 
 ---
 
-Palmier Pro is an open source video editor for Mac. You and your agent can generate and edit videos together inside the timeline.
+Palmier Ultra is an open source extension of [Palmier Pro](https://github.com/palmier-io/palmier-pro), the AI-native video editor for Mac. You and your agent can generate and edit videos together inside the timeline.
+
+### Palmier Ultra
+
+Palmier Ultra is the more autonomy-oriented edition of Palmier Pro. It extends the original editor with more provider support, broader protocol support, and additional agents, giving filmmakers and autonomous workflows more ways to connect models and tools to the timeline.
 
 ### Swift-native video editor
 
@@ -108,13 +112,6 @@ See [FAQ.md](FAQ.md) for more.
 ## Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md)
-
-## Community &amp; Support
-
-- **Discord:** Join the community on **[Discord](https://discord.com/invite/SMVW6pKYmg)**.
-- **Twitter / X:** Follow **[@Palmier_io](https://x.com/Palmier_io)** for updates and announcements.
-- **Instagram:** Follow [@palmier.io](https://www.instagram.com/palmier.io) 
-- **Feedback &amp; Support:** Create a [Github Issue](https://github.com/palmier-io/palmier-pro/issues) or email us at founders@palmier.io
 
 ## License
 

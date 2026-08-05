@@ -6,7 +6,7 @@
 
 **专为 AI 打造的视频编辑器。**
 
-<a href="https://github.com/palmier-io/palmier-pro/releases/latest/download/PalmierPro.dmg">
+<a href="https://github.com/Aiomx/palmier-ultra/releases/latest/download/PalmierPro.dmg">
   <img src="../../assets/macos-badge.png" alt="下载 macOS 版 Palmier Pro" width="180" />
 </a>
 
@@ -110,13 +110,6 @@ codex mcp add palmier-pro --url http://127.0.0.1:19789/mcp
 ## 开发
 
 查看 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
-
-## 社区与支持
-
-- **Discord:** 在 **[Discord](https://discord.com/invite/SMVW6pKYmg)** 加入社区。
-- **Twitter / X:** 关注 **[@Palmier_io](https://x.com/Palmier_io)** 获取更新和公告。
-- **Instagram:** 关注 [@palmier.io](https://www.instagram.com/palmier.io)。
-- **反馈与支持:** 创建 [GitHub Issue](https://github.com/palmier-io/palmier-pro/issues) 或发送邮件至 founders@palmier.io。
 
 ## 许可证
 

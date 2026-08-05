@@ -20,7 +20,7 @@ final class AgentService {
         })
         reloadAPIKeys()
         apiKeyObserver = NotificationCenter.default.addObserver(
-            forName: .agentAPIKeyChanged,
+            forName: .agentConfigurationChanged,
             object: nil,
             queue: .main
         ) { [weak self] _ in
@@ -95,6 +95,7 @@ final class AgentService {
         case .direct:
             return BYOKClient(
                 apiKey: credentials[settings.model.provider],
+                baseURL: AgentProvider.loadBaseURL(for: settings.model.provider, defaults: userDefaults),
                 settings: settings
             )
         case .hosted:

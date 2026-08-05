@@ -6,7 +6,7 @@
 
 **專為 AI 打造的影片剪輯器。**
 
-<a href="https://github.com/palmier-io/palmier-pro/releases/latest/download/PalmierPro.dmg">
+<a href="https://github.com/Aiomx/palmier-ultra/releases/latest/download/PalmierPro.dmg">
   <img src="../../assets/macos-badge.png" alt="下載 macOS 版 Palmier Pro" width="180" />
 </a>
 
@@ -110,13 +110,6 @@ app 內建一個 [mcpb](https://github.com/modelcontextprotocol/mcpb)，可在 C
 ## 開發
 
 查看 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
-
-## 社群與支援
-
-- **Discord:** 在 **[Discord](https://discord.com/invite/SMVW6pKYmg)** 加入社群。
-- **Twitter / X:** 追蹤 **[@Palmier_io](https://x.com/Palmier_io)** 取得更新和公告。
-- **Instagram:** 追蹤 [@palmier.io](https://www.instagram.com/palmier.io)。
-- **回饋與支援:** 建立 [GitHub Issue](https://github.com/palmier-io/palmier-pro/issues) 或寄信到 founders@palmier.io。
 
 ## 授權
 

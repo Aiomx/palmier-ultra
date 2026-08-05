@@ -6,7 +6,7 @@
 
 **AI-এর জন্য তৈরি ভিডিও এডিটর।**
 
-<a href="https://github.com/palmier-io/palmier-pro/releases/latest/download/PalmierPro.dmg">
+<a href="https://github.com/Aiomx/palmier-ultra/releases/latest/download/PalmierPro.dmg">
   <img src="../../assets/macos-badge.png" alt="macOS-এর জন্য Palmier Pro ডাউনলোড করুন" width="180" />
 </a>
 
@@ -110,13 +110,6 @@ Generative AI features-এর জন্য login এবং subscription প্�
 ## Development
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) দেখুন।
-
-## Community এবং support
-
-- **Discord:** **[Discord](https://discord.com/invite/SMVW6pKYmg)**-এ community-তে যোগ দিন।
-- **Twitter / X:** Updates এবং announcements-এর জন্য **[@Palmier_io](https://x.com/Palmier_io)** follow করুন।
-- **Instagram:** [@palmier.io](https://www.instagram.com/palmier.io) follow করুন।
-- **Feedback এবং support:** একটি [GitHub Issue](https://github.com/palmier-io/palmier-pro/issues) তৈরি করুন অথবা founders@palmier.io-এ email করুন।
 
 ## License
 

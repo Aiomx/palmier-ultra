@@ -21,8 +21,9 @@ struct AgentPane: View {
                 .font(.system(size: AppTheme.FontSize.sm))
                 .foregroundStyle(AppTheme.Text.tertiaryColor)
                 .fixedSize(horizontal: false, vertical: true)
-            APIKeySettingRow(provider: .anthropic)
-            APIKeySettingRow(provider: .openAI)
+            ForEach(AgentProvider.allCases, id: \.self) { provider in
+                APIKeySettingRow(provider: provider)
+            }
         }
     }
 
@@ -113,6 +114,9 @@ private struct APIKeySettingRow: View {
     @State private var hasKey = false
     @State private var maskedKey = ""
     @State private var draft = ""
+    @State private var baseURL = ""
+    @State private var baseURLDraft = ""
+    @State private var baseURLError = false
     @FocusState private var isFocused: Bool
 
     var body: some View {
@@ -122,6 +126,7 @@ private struct APIKeySettingRow: View {
                 field
                 trailingControl
             }
+            baseURLControls
         }
         .onAppear(perform: refresh)
     }
@@ -173,6 +178,53 @@ private struct APIKeySettingRow: View {
             .animation(.easeOut(duration: AppTheme.Anim.hover), value: isFocused)
     }
 
+    private var baseURLControls: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.xs) {
+            HStack(spacing: AppTheme.Spacing.sm) {
+                Text(L10n.string("Base URL"))
+                    .font(.system(size: AppTheme.FontSize.sm, weight: AppTheme.FontWeight.medium))
+                    .foregroundStyle(AppTheme.Text.secondaryColor)
+                    .frame(width: AppTheme.IconSize.xl, alignment: .leading)
+
+                TextField(provider.defaultBaseURL, text: $baseURLDraft)
+                    .textFieldStyle(.plain)
+                    .focused($isFocused)
+                    .font(.system(size: AppTheme.FontSize.sm, design: .monospaced))
+                    .foregroundStyle(AppTheme.Text.primaryColor)
+                    .onSubmit(saveBaseURL)
+                    .padding(.horizontal, AppTheme.Spacing.md)
+                    .padding(.vertical, AppTheme.Spacing.smMd)
+                    .background(
+                        RoundedRectangle(cornerRadius: AppTheme.Radius.sm)
+                            .fill(AppTheme.Background.baseColor.opacity(AppTheme.Opacity.medium))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: AppTheme.Radius.sm)
+                            .strokeBorder(
+                                baseURLError ? AppTheme.Status.errorColor : AppTheme.Border.subtleColor,
+                                lineWidth: AppTheme.BorderWidth.thin
+                            )
+                    )
+
+                if baseURLDraft != baseURL {
+                    Button(L10n.string("Save"), action: saveBaseURL)
+                        .buttonStyle(.capsule(.secondary, size: .regular))
+                        .controlSize(.large)
+                } else {
+                    Button(L10n.string("Reset"), action: resetBaseURL)
+                        .buttonStyle(.capsule(.secondary, size: .regular))
+                        .controlSize(.large)
+                        .disabled(baseURL == provider.defaultBaseURL)
+                }
+            }
+            if baseURLError {
+                Text(L10n.string("Enter a valid HTTP or HTTPS base URL."))
+                    .font(.system(size: AppTheme.FontSize.xs))
+                    .foregroundStyle(AppTheme.Status.errorColor)
+            }
+        }
+    }
+
     @ViewBuilder
     private var trailingControl: some View {
         let trimmed = draft.trimmingCharacters(in: .whitespaces)
@@ -206,6 +258,7 @@ private struct APIKeySettingRow: View {
     private func refresh() {
         Task {
             applyKey(await provider.loadAPIKey())
+            applyBaseURL(AgentProvider.loadBaseURL(for: provider))
         }
     }
 
@@ -230,11 +283,33 @@ private struct APIKeySettingRow: View {
         }
     }
 
+    private func saveBaseURL() {
+        let value = baseURLDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard AgentProvider.setBaseURL(value, for: provider) else {
+            baseURLError = true
+            return
+        }
+        applyBaseURL(AgentProvider.loadBaseURL(for: provider))
+        isFocused = false
+    }
+
+    private func resetBaseURL() {
+        _ = AgentProvider.setBaseURL(nil, for: provider)
+        applyBaseURL(provider.defaultBaseURL)
+        baseURLError = false
+    }
+
     private func applyKey(_ key: String) {
         hasKey = !key.isEmpty
         maskedKey = key.count > 4
             ? String(repeating: "\u{2022}", count: 36) + key.suffix(4)
             : String(repeating: "\u{2022}", count: 32)
+    }
+
+    private func applyBaseURL(_ value: String) {
+        baseURL = value
+        baseURLDraft = value
+        baseURLError = false
     }
 }
 
@@ -257,6 +332,27 @@ private extension AgentProvider {
                 L10n.string("Get OpenAI API key"),
                 "sk-…",
                 URL(string: "https://platform.openai.com/api-keys")!
+            )
+        case .deepSeek:
+            (
+                L10n.string("DeepSeek API Key"),
+                L10n.string("Get DeepSeek API key"),
+                "sk-…",
+                URL(string: "https://platform.deepseek.com/api_keys")!
+            )
+        case .kimi:
+            (
+                L10n.string("Kimi API Key"),
+                L10n.string("Get Kimi API key"),
+                "sk-…",
+                URL(string: "https://platform.moonshot.cn/console/api-keys")!
+            )
+        case .glm:
+            (
+                L10n.string("GLM API Key"),
+                L10n.string("Get GLM API key"),
+                "…",
+                URL(string: "https://open.bigmodel.cn/usercenter/apikeys")!
             )
         }
     }

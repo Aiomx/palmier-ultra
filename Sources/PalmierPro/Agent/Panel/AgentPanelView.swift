@@ -157,6 +157,8 @@ struct AgentPanelView: View {
                     ExternalAgentLogo(agent: .claude, size: AppTheme.IconSize.xs)
                 case .openAI:
                     ProviderLogo(iconKey: "openai", size: AppTheme.IconSize.xs)
+                case .deepSeek, .kimi, .glm:
+                    ProviderLogo(iconKey: "openai", size: AppTheme.IconSize.xs)
                 }
             }
         }
@@ -655,6 +657,27 @@ private extension AgentProvider {
                 L10n.string("Streaming through your OpenAI API key (BYOK)"),
                 L10n.string("Add an OpenAI API key or credits to use this model."),
                 L10n.string("or add your own OpenAI key")
+            )
+        case .deepSeek:
+            (
+                L10n.string("using DeepSeek API key"),
+                L10n.string("Streaming through your DeepSeek API key (BYOK)"),
+                L10n.string("Add a DeepSeek API key to use this model."),
+                L10n.string("or add your own DeepSeek key")
+            )
+        case .kimi:
+            (
+                L10n.string("using Kimi API key"),
+                L10n.string("Streaming through your Kimi API key (BYOK)"),
+                L10n.string("Add a Kimi API key to use this model."),
+                L10n.string("or add your own Kimi key")
+            )
+        case .glm:
+            (
+                L10n.string("using GLM API key"),
+                L10n.string("Streaming through your GLM API key (BYOK)"),
+                L10n.string("Add a GLM API key to use this model."),
+                L10n.string("or add your own GLM key")
             )
         }
     }

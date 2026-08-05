@@ -12,12 +12,17 @@ struct AgentProviderTests {
             ["gpt-5.6-luna", "GPT-5.6 Luna"],
             ["gpt-5.6-terra", "GPT-5.6 Terra"],
             ["gpt-5.6-sol", "GPT-5.6 Sol"],
+            ["deepseek-v4-flash", "DeepSeek V4 Flash"],
+            ["deepseek-v4-pro", "DeepSeek V4 Pro"],
+            ["kimi-k2.6", "Kimi K2.6"],
+            ["glm-5", "GLM-5"],
         ])
         #expect(AgentModel.allCases.allSatisfy { $0.maxOutputTokens == 64_000 })
         #expect(AgentModel.defaultModel == .terra)
         #expect(AgentModel.persisted("claude-opus-4-8") == .opus5)
         #expect(AgentModel.allCases.map(\.provider) == [
             .anthropic, .anthropic, .anthropic, .openAI, .openAI, .openAI,
+            .deepSeek, .deepSeek, .kimi, .glm,
         ])
         #expect(AgentModel.allCases.filter(\.requiresPaidHostedPlan) == [.fable5, .sol])
         let anthropicEfforts: [AgentReasoningEffort] = [.low, .medium, .high, .xHigh, .max]
@@ -27,6 +32,18 @@ struct AgentProviderTests {
         #expect(AgentModel.allCases.filter { $0.provider == .openAI }
             .allSatisfy { $0.supportedReasoningEfforts == openAIEfforts })
         #expect(openAIEfforts == [.none, .minimal, .low, .medium, .high, .xHigh, .max])
+    }
+
+    @Test func providerEndpointsUseDefaultsAndNormalizeOverrides() throws {
+        #expect(try AgentProvider.deepSeek.endpoint(baseURL: AgentProvider.deepSeek.defaultBaseURL).absoluteString
+            == "https://api.deepseek.com/chat/completions")
+        #expect(try AgentProvider.kimi.endpoint(baseURL: "https://kimi.example/v1/").absoluteString
+            == "https://kimi.example/v1/chat/completions")
+        #expect(try AgentProvider.glm.endpoint(baseURL: "https://glm.example/chat/completions").absoluteString
+            == "https://glm.example/chat/completions")
+        #expect(throws: AgentClientTransportError.self) {
+            try AgentProvider.kimi.endpoint(baseURL: "not a url")
+        }
     }
 
     @Test func routingUsesOnlyTheSelectedProvidersKey() {
@@ -124,6 +141,54 @@ struct AgentProviderTests {
         let reasoning = try #require(items.first { $0["type"] as? String == "reasoning" })
         let summary = try #require(reasoning["summary"] as? [Any])
         #expect(summary.isEmpty)
+    }
+
+    @Test func chatCompletionBodyMapsToolsAndDeepSeekThinking() throws {
+        let body = OpenAIChatRequestBody.build(
+            provider: .deepSeek,
+            model: .deepSeekV4Pro,
+            reasoningEffort: .xHigh,
+            system: "Instructions",
+            tools: [AgentToolSchema(
+                name: "inspect_timeline", description: "Inspect the timeline",
+                inputSchema: ["type": "object"]
+            )],
+            messages: [AgentRequestMessage(role: .user, content: [.content(.text("Inspect this"))])]
+        )
+        #expect(body["model"] as? String == "deepseek-v4-pro")
+        #expect(body["stream"] as? Bool == true)
+        #expect((body["thinking"] as? [String: String])?["type"] == "enabled")
+        #expect(body["reasoning_effort"] as? String == "max")
+        let tools = try #require(body["tools"] as? [[String: Any]])
+        #expect((tools.first?["function"] as? [String: Any])?["name"] as? String == "inspect_timeline")
+    }
+
+    @Test func chatCompletionParserStreamsReasoningTextAndTools() throws {
+        var parser = OpenAIChatStreamParser(provider: .kimi)
+        #expect(try parser.consume(event: [
+            "choices": [["delta": ["reasoning_content": "Thinking"]]]
+        ]) == [.reasoningSummaryDelta("Thinking")])
+        #expect(try parser.consume(event: [
+            "choices": [["delta": ["content": "Done"]]]
+        ]) == [.textDelta("Done")])
+        _ = try parser.consume(event: [
+            "choices": [["delta": ["tool_calls": [[
+                "index": 0,
+                "id": "call_1",
+                "function": ["name": "inspect_timeline", "arguments": "{\"a\":"],
+            ]]]]]
+        ])
+        let terminal = try parser.consume(event: [
+            "choices": [["delta": ["tool_calls": [[
+                "index": 0,
+                "function": ["arguments": "1}"],
+            ]]], "finish_reason": "tool_calls"]]
+        ])
+        #expect(terminal == [
+            .toolUseComplete(id: "call_1", name: "inspect_timeline", inputJSON: "{\"a\":1}"),
+            .messageStop(stopReason: .toolUse),
+        ])
+        try parser.finish()
     }
 
     @Test func openAIParserUsesCompleteItemsAndTerminalResponse() throws {

@@ -6,7 +6,7 @@
 
 **Il video editor creato per l'AI.**
 
-<a href="https://github.com/palmier-io/palmier-pro/releases/latest/download/PalmierPro.dmg">
+<a href="https://github.com/Aiomx/palmier-ultra/releases/latest/download/PalmierPro.dmg">
   <img src="../../assets/macos-badge.png" alt="Scarica Palmier Pro per macOS" width="180" />
 </a>
 
@@ -110,13 +110,6 @@ Vedi [FAQ.md](../../FAQ.md) per maggiori dettagli.
 ## Sviluppo
 
 Vedi [CONTRIBUTING.md](../../CONTRIBUTING.md).
-
-## Community e supporto
-
-- **Discord:** Entra nella community su **[Discord](https://discord.com/invite/SMVW6pKYmg)**.
-- **Twitter / X:** Segui **[@Palmier_io](https://x.com/Palmier_io)** per aggiornamenti e annunci.
-- **Instagram:** Segui [@palmier.io](https://www.instagram.com/palmier.io).
-- **Feedback e supporto:** Crea una [GitHub Issue](https://github.com/palmier-io/palmier-pro/issues) o scrivici a founders@palmier.io.
 
 ## Licenza
 

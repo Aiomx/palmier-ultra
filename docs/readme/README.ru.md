@@ -6,7 +6,7 @@
 
 **Видеоредактор, созданный для AI.**
 
-<a href="https://github.com/palmier-io/palmier-pro/releases/latest/download/PalmierPro.dmg">
+<a href="https://github.com/Aiomx/palmier-ultra/releases/latest/download/PalmierPro.dmg">
   <img src="../../assets/macos-badge.png" alt="Скачать Palmier Pro для macOS" width="180" />
 </a>
 
@@ -110,13 +110,6 @@ codex mcp add palmier-pro --url http://127.0.0.1:19789/mcp
 ## Разработка
 
 См. [CONTRIBUTING.md](../../CONTRIBUTING.md).
-
-## Сообщество и поддержка
-
-- **Discord:** Присоединяйтесь к сообществу в **[Discord](https://discord.com/invite/SMVW6pKYmg)**.
-- **Twitter / X:** Подписывайтесь на **[@Palmier_io](https://x.com/Palmier_io)**, чтобы получать обновления и анонсы.
-- **Instagram:** Подписывайтесь на [@palmier.io](https://www.instagram.com/palmier.io).
-- **Feedback и поддержка:** Создайте [GitHub Issue](https://github.com/palmier-io/palmier-pro/issues) или напишите нам на founders@palmier.io.
 
 ## Лицензия
 

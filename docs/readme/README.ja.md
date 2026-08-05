@@ -6,7 +6,7 @@
 
 **AI のために作られた動画エディタ。**
 
-<a href="https://github.com/palmier-io/palmier-pro/releases/latest/download/PalmierPro.dmg">
+<a href="https://github.com/Aiomx/palmier-ultra/releases/latest/download/PalmierPro.dmg">
   <img src="../../assets/macos-badge.png" alt="Palmier Pro for macOS をダウンロード" width="180" />
 </a>
 
@@ -110,13 +110,6 @@ Apple Silicon 搭載の macOS 26 (Tahoe) のみです。
 ## 開発
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) を参照してください。
-
-## コミュニティとサポート
-
-- **Discord:** **[Discord](https://discord.com/invite/SMVW6pKYmg)** でコミュニティに参加できます。
-- **Twitter / X:** 更新と告知は **[@Palmier_io](https://x.com/Palmier_io)** をフォローしてください。
-- **Instagram:** [@palmier.io](https://www.instagram.com/palmier.io) をフォローしてください。
-- **フィードバックとサポート:** [GitHub Issue](https://github.com/palmier-io/palmier-pro/issues) を作成するか、founders@palmier.io にメールしてください。
 
 ## ライセンス
 

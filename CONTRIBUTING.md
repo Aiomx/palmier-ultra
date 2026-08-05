@@ -15,8 +15,8 @@ and we will handle the implementation.
 
 ### Develop
 ```bash
-git clone https://github.com/palmier-io/palmier-pro
-cd palmier-pro
+git clone https://github.com/Aiomx/palmier-ultra
+cd palmier-ultra
 
 swift build
 swift run
