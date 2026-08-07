@@ -52,18 +52,21 @@ if [ -f "$ROOT/$ENV_FILE" ]; then
   set +a
 fi
 
-SIGNING_IDENTITY="${SIGNING_IDENTITY:-Developer ID Application: Palmier, Inc. (MMFLRC7562)}"
+SIGNING_IDENTITY="${SIGNING_IDENTITY:-Developer ID Application: Haokir Inc. (64CK9WS678)}"
 NOTARY_PROFILE="${NOTARY_PROFILE:-palmier-notary}"
+NOTARY_KEY="${NOTARY_KEY:-}"
+NOTARY_KEY_ID="${NOTARY_KEY_ID:-}"
+NOTARY_ISSUER_ID="${NOTARY_ISSUER_ID:-}"
 SENTRY_DSN="${SENTRY_DSN:-}"
 POSTHOG_PROJECT_TOKEN="${POSTHOG_PROJECT_TOKEN:-}"
 POSTHOG_HOST="${POSTHOG_HOST:-https://us.i.posthog.com}"
 PROVISION_PROFILE="${PROVISION_PROFILE:-$ROOT/scripts/Palmier_Pro_Developer_ID.provisionprofile}"
 ENTITLEMENTS="$ROOT/scripts/PalmierPro.entitlements"
-KEYCHAIN_ACCESS_GROUP="${KEYCHAIN_ACCESS_GROUP:-MMFLRC7562.io.palmier.pro}"
+KEYCHAIN_ACCESS_GROUP="${KEYCHAIN_ACCESS_GROUP:-64CK9WS678.io.palmier.pro}"
 RESOURCES="$ROOT/Sources/PalmierPro/Resources"
-APP="$ROOT/.build/PalmierPro.app"
-ZIP="$ROOT/.build/PalmierPro.zip"
-DMG="$ROOT/.build/PalmierPro.dmg"
+APP="$ROOT/.build/P0.app"
+ZIP="$ROOT/.build/P0.zip"
+DMG="$ROOT/.build/P0.dmg"
 
 BUILD_ARGS=(-c "$CONFIG")
 if $ENABLE_ALL_TRAITS; then
@@ -262,12 +265,12 @@ codesign --force --options runtime --timestamp \
   --sign "$SIGNING_IDENTITY" \
   "$APP/Contents/Frameworks/Sparkle.framework"
 
-echo "==> Embedding provisioning profile + keychain access group"
-if [ ! -f "$PROVISION_PROFILE" ]; then
-  echo "!! provisioning profile not found at $PROVISION_PROFILE" >&2
-  exit 1
+echo "==> Configuring keychain access group"
+if [ -f "$PROVISION_PROFILE" ]; then
+  cp "$PROVISION_PROFILE" "$APP/Contents/embedded.provisionprofile"
+else
+  echo "==> No provisioning profile found — continuing with Developer ID signing"
 fi
-cp "$PROVISION_PROFILE" "$APP/Contents/embedded.provisionprofile"
 inject_plist PalmierClerkKeychainAccessGroup "$KEYCHAIN_ACCESS_GROUP"
 
 echo "==> Codesigning main app"
@@ -282,14 +285,27 @@ if [ "$MODE" = "sign" ]; then
   exit 0
 fi
 
+notary_submit() {
+  local artifact="$1"
+  if [ -n "$NOTARY_KEY" ] && [ -n "$NOTARY_KEY_ID" ] && [ -n "$NOTARY_ISSUER_ID" ]; then
+    xcrun notarytool submit "$artifact" \
+      --key "$NOTARY_KEY" \
+      --key-id "$NOTARY_KEY_ID" \
+      --issuer "$NOTARY_ISSUER_ID" \
+      --wait
+  else
+    xcrun notarytool submit "$artifact" \
+      --keychain-profile "$NOTARY_PROFILE" \
+      --wait
+  fi
+}
+
 echo "==> Zipping .app for notarization"
 rm -f "$ZIP"
 /usr/bin/ditto -c -k --keepParent "$APP" "$ZIP"
 
 echo "==> Submitting to Apple notary (this can take several minutes)"
-xcrun notarytool submit "$ZIP" \
-  --keychain-profile "$NOTARY_PROFILE" \
-  --wait
+notary_submit "$ZIP"
 
 echo "==> Stapling ticket to .app"
 xcrun stapler staple "$APP"
@@ -298,11 +314,11 @@ rm -f "$ZIP"
 echo "==> Building DMG"
 rm -f "$DMG"
 STAGING="$(mktemp -d)"
-cp -R "$APP" "$STAGING/PalmierPro.app"
+cp -R "$APP" "$STAGING/P0.app"
 ln -s /Applications "$STAGING/Applications"
 cp "$RESOURCES/AppIcon.icns" "$STAGING/.VolumeIcon.icns"
 hdiutil create \
-  -volname "PalmierPro" \
+  -volname "P0" \
   -srcfolder "$STAGING" \
   -ov -format UDZO \
   "$DMG"
@@ -312,9 +328,7 @@ echo "==> Codesigning DMG"
 codesign --force --timestamp --sign "$SIGNING_IDENTITY" "$DMG"
 
 echo "==> Submitting DMG to notary"
-xcrun notarytool submit "$DMG" \
-  --keychain-profile "$NOTARY_PROFILE" \
-  --wait
+notary_submit "$DMG"
 
 echo "==> Stapling DMG"
 xcrun stapler staple "$DMG"

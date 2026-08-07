@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-# Usage: scripts/release.sh <version>       e.g. scripts/release.sh 0.1.3
+# Usage: scripts/release.sh <version>       e.g. scripts/release.sh orion-0.7.2
 #
 # Full release pipeline:
 #   1. Preflight (on main, tree clean, tag free, in sync with origin)
@@ -16,22 +16,26 @@ set -euo pipefail
 # Bails out before anything public-visible if a preflight check fails.
 
 if [ $# -ne 1 ]; then
-  echo "usage: $0 <version>  (e.g. 0.1.3)" >&2
+  echo "usage: $0 <version>  (e.g. orion-0.7.2)" >&2
   exit 1
 fi
 
 VERSION="$1"
-TAG="v$VERSION"
+RELEASE_REPOSITORY="${RELEASE_REPOSITORY:-Aiomx/palmier-ultra}"
 
-if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-  echo "error: version must be X.Y.Z (got: $VERSION)" >&2
+if [[ "$VERSION" =~ ^orion-[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  TAG="$VERSION"
+elif [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  TAG="v$VERSION"
+else
+  echo "error: version must be X.Y.Z or orion-X.Y.Z (got: $VERSION)" >&2
   exit 1
 fi
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PLIST="$ROOT/Sources/PalmierPro/Resources/Info.plist"
 APPCAST="$ROOT/appcast.xml"
-DMG="$ROOT/.build/PalmierPro.dmg"
+DMG="$ROOT/.build/P0.dmg"
 cd "$ROOT"
 
 echo "==> Preflight"
@@ -128,7 +132,7 @@ gh release create "$TAG" "$DMG" --title "$TAG" --notes-file "$NOTES_CLEAN"
 
 echo "==> Updating appcast.xml"
 PUBDATE="$(date -R)"
-export VERSION NEW_BUILD PUBDATE LENGTH SIGNATURE
+export VERSION NEW_BUILD PUBDATE LENGTH SIGNATURE RELEASE_REPOSITORY RELEASE_TAG="$TAG"
 python3 <<'PYEOF'
 import os
 v = os.environ["VERSION"]
@@ -136,7 +140,9 @@ b = os.environ["NEW_BUILD"]
 d = os.environ["PUBDATE"]
 l = os.environ["LENGTH"]
 s = os.environ["SIGNATURE"]
-url = f"https://github.com/palmier-io/palmier-pro/releases/download/v{v}/PalmierPro.dmg"
+repository = os.environ["RELEASE_REPOSITORY"]
+tag = os.environ["RELEASE_TAG"]
+url = f"https://github.com/{repository}/releases/download/{tag}/P0.dmg"
 
 item = f"""        <item>
             <title>Version {v}</title>
@@ -165,4 +171,4 @@ git push origin main
 
 echo ""
 echo "==> Released $TAG"
-echo "    https://github.com/palmier-io/palmier-pro/releases/tag/$TAG"
+echo "    https://github.com/$RELEASE_REPOSITORY/releases/tag/$TAG"

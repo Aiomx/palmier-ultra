@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
     <channel>
-        <title>Palmier Pro</title>
-        <link>https://raw.githubusercontent.com/palmier-io/palmier-pro/main/appcast.xml</link>
-        <description>Updates for Palmier Pro</description>
+        <title>P0</title>
+        <link>https://raw.githubusercontent.com/Aiomx/palmier-ultra/main/appcast.xml</link>
+        <description>Updates for P0</description>
         <language>en</language>
         <item>
             <title>Version 0.1.2</title>
@@ -928,6 +928,18 @@
                 length="80493644"
                 type="application/octet-stream"
                 sparkle:edSignature="lix6EvgFTlLiwWAnh783awx0y4Z+HkV0z8SZziEz4CuKUqo5oMt5k9arBICsKbGddI1Lco7vVvEtwKumAe0TAA=="/>
+        </item>
+        <item>
+            <title>Version orion-0.7.2</title>
+            <pubDate>Fri, 07 Aug 2026 09:10:26 +0800</pubDate>
+            <sparkle:version>80</sparkle:version>
+            <sparkle:shortVersionString>orion-0.7.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <enclosure
+                url="https://github.com/Aiomx/palmier-ultra/releases/download/orion-0.7.2/P0.dmg"
+                length="45368254"
+                type="application/octet-stream"
+                sparkle:edSignature="Z1b6fn4Yyc50QIeG9zUdQF2kEhW4qhxYaSCDuBMM2aCq1qWgfQlKLMjYGW+uiva6B4u1E/utsBgyp0kuu5+CCg=="/>
         </item>
     </channel>
 </rss>
